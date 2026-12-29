@@ -46,6 +46,8 @@ Uma construtora fecha propostas com base na planilha de custos do orçamento. Se
 ![Preço × quantidade](images/preco_x_quantidade.png)
 ![Saldo por grupo](images/desvio_por_grupo.png)
 
+**Por onde começar:** 40 dos 122 itens que passaram do orçado somam 80% do dinheiro que passou (A\$ 2,0 mi de A\$ 2,5 mi, contando os não orçados). São esses 40 que eu revisaria primeiro, não os 265.
+
 ## Conclusão
 **O orçamento não está aprendendo com as compras.** Nas 8 obras, o preço orçado não bateu com o preço pago, para mais e para menos, e cerca de 3/4 do erro veio daí, não da quantidade. O total só fechou bem porque um erro compensou o outro.
 
@@ -59,6 +61,12 @@ Pode apertar o preço de venda para fechar o negócio. O que não pode é mentir
 **Dois tipos de erro, duas respostas:**
 - **Erro repetido** (tráfego e pavimentação sobram quase sempre): retroalimentação rápida de compras para o orçamento, a cada compra fechada, e não a cada obra.
 - **Erro imprevisível** (terraplenagem estoura em 3 obras e sobra em 2): o problema é a informação sobre o solo. A resposta é investigar antes ou colocar o risco no preço.
+
+## O que isso não prova
+- São 8 obras de uma construtora só. O diagnóstico é dessa carteira, o que se leva para outra empresa é o método.
+- Os 3/4 são do **erro em dinheiro**, não dos itens, e 46 itens ficaram de fora da conta por não terem quantidade para comparar.
+- Mede custo, não lucro.
+- Com tolerância de 10% em vez de zero, menos itens estourariam. Escolhi zero porque era a regra que eu vivia.
 
 ## Com os dados da sua empresa
 Esta análise usa dados públicos. Com o histórico de uma construtora (orçamentos, pedidos de compra e medições), eu consigo:
@@ -76,6 +84,8 @@ Python (pandas, matplotlib, openpyxl) · SQL (SQLite) · Power BI · Google Cola
 1. Baixe este repositório (os dados limpos já estão em `data/`).
 2. Abra os notebooks no Google Colab, suba a pasta `data/` e rode tudo.
 3. Para refazer a limpeza: baixe o dataset do figshare e rode `limpeza/extract_obras.py` e depois `limpeza/clean_obras.py`.
+
+**Testes:** `python -m pytest -q` confere os números deste texto a partir dos CSV.
 
 **Dashboard:** abra `powerbi/construction_cost_dashboard.pbip` no Power BI Desktop e aponte o parâmetro `PastaDados` para a pasta `data/` (passo a passo em `powerbi/COMO_ABRIR.md`).
 
