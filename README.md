@@ -82,7 +82,7 @@ Python (pandas, matplotlib, openpyxl) · SQL (SQLite) · Power BI · Google Cola
 
 ## Como rodar
 1. Baixe este repositório (os dados limpos já estão em `data/`).
-2. Abra os notebooks no Google Colab, suba a pasta `data/` e rode tudo.
+2. Abra os notebooks no Google Colab e rode tudo. Os dados são lidos direto daqui, não precisa subir arquivo.
 3. Para refazer a limpeza: baixe o dataset do figshare e rode `limpeza/extract_obras.py` e depois `limpeza/clean_obras.py`.
 
 **Testes:** `python -m pytest -q` confere os números deste texto a partir dos CSV.
